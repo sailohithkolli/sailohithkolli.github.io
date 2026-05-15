@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy-900 text-slate-primary font-sans antialiased;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(100, 255, 218, 0.05) 0px, transparent 50%),
+      radial-gradient(at 98% 0%, rgba(76, 132, 255, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: rgba(100, 255, 218, 0.25);
+    color: #ccd6f6;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a192f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #172a45;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #233554;
+  }
+
+  /* Headings default color */
+  h1, h2, h3, h4 {
+    @apply text-slate-accent font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Section frame */
+  .section {
+    @apply mx-auto w-full max-w-5xl px-6 py-24 md:px-8;
+  }
+
+  .section-title {
+    @apply mb-12 flex items-center gap-4 text-2xl font-semibold text-slate-accent md:text-3xl;
+  }
+
+  .section-title::before {
+    @apply font-mono text-base text-accent md:text-lg;
+    content: counter(section, decimal-leading-zero) ".";
+    counter-increment: section;
+  }
+
+  .section-title::after {
+    content: "";
+    @apply ml-2 hidden h-px flex-1 bg-navy-600 md:block;
+  }
+
+  /* Numbered overline */
+  .overline {
+    @apply mb-5 font-mono text-sm text-accent;
+  }
+
+  /* Pill / tag */
+  .pill {
+    @apply inline-flex items-center rounded-full border border-navy-600 bg-navy-800/60 px-3 py-1 font-mono text-xs text-slate-primary;
+  }
+
+  /* Cyan link with animated underline */
+  .ink {
+    @apply relative inline-flex items-center gap-1 text-accent transition-colors;
+  }
+  .ink::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-accent transition-all duration-300;
+  }
+  .ink:hover::after {
+    @apply w-full;
+  }
+
+  /* Outlined button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-accent bg-transparent px-5 py-3 font-mono text-sm text-accent transition-all duration-200 hover:bg-accent/10 hover:shadow-glow;
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-lg border border-navy-600 bg-navy-700/40 p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-glow;
+  }
+}
+
+/* Reveal-on-scroll initial state — toggled by Intersection Observer in Layout */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reset section counter on body so section-title numbers from 01 */
+body {
+  counter-reset: section;
+}

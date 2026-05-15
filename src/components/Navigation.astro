@@ -1,0 +1,115 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header
+  id="nav"
+  class="fixed inset-x-0 top-0 z-50 backdrop-blur-md transition-all duration-300"
+>
+  <nav class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 md:px-8">
+    <a href="#top" class="group font-mono text-accent">
+      <span
+        class="inline-flex h-9 w-9 items-center justify-center rounded border border-accent/40 text-sm font-bold transition-all duration-200 group-hover:bg-accent/10 group-hover:shadow-glow"
+      >
+        SK
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {links.map((link, i) => (
+        <li>
+          <a
+            href={link.href}
+            class="group inline-flex items-center gap-1.5 px-3 py-2 font-mono text-sm text-slate-primary transition-colors duration-200 hover:text-accent"
+          >
+            <span class="text-accent">0{i + 1}.</span>
+            <span>{link.label}</span>
+          </a>
+        </li>
+      ))}
+      <li class="ml-2">
+        <a
+          href="/Sai_Lohith_Kolli_SDE_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn !px-4 !py-2"
+        >
+          Resume
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile toggle -->
+    <button
+      id="nav-toggle"
+      aria-label="Open menu"
+      class="rounded p-2 text-accent transition-colors hover:bg-accent/10 md:hidden"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden flex-col items-center gap-1 border-t border-navy-700 bg-navy-900/95 px-6 py-6 md:!hidden"
+  >
+    {links.map((link, i) => (
+      <a
+        href={link.href}
+        class="w-full py-2 text-center font-mono text-base text-slate-primary transition-colors hover:text-accent"
+        data-mobile-link
+      >
+        <span class="text-accent">0{i + 1}.</span> {link.label}
+      </a>
+    ))}
+    <a
+      href="/Sai_Lohith_Kolli_SDE_Resume.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn mt-3"
+    >
+      Resume
+    </a>
+  </div>
+</header>
+
+<script>
+  // Shadow on scroll
+  const nav = document.getElementById('nav');
+  if (nav) {
+    const onScroll = () => {
+      if (window.scrollY > 24) {
+        nav.classList.add('bg-navy-900/85', 'shadow-lg', 'shadow-navy-900/40');
+      } else {
+        nav.classList.remove('bg-navy-900/85', 'shadow-lg', 'shadow-navy-900/40');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    menu?.classList.toggle('flex');
+  });
+  document.querySelectorAll('[data-mobile-link]').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      menu?.classList.remove('flex');
+    })
+  );
+</script>

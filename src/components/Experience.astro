@@ -1,0 +1,57 @@
+---
+const role = {
+  company: 'Netline Technologies',
+  title: 'Software Engineer — AEM Developer',
+  period: 'Jan 2024 — Present',
+  location: 'Woodbridge, NJ (Remote)',
+  bullets: [
+    'Built and shipped 20+ reusable AEM components (HTL/Sightly + Sling Models, Java) powering a customer-facing telecom portal serving 4M+ monthly page views; templatized content models cut average page authoring time from ~45 to ~12 minutes.',
+    'Delivered the migration of a legacy AEM 6.4/6.5 codebase to AEM as a Cloud Service as a core developer on a 9-engineer team — refactored OSGi bundles, rewrote 30+ Sling servlets, and re-platformed dispatcher rules; cut deploy time from ~2.5 hours to ~25 minutes via Cloud Manager and Jenkins.',
+    'Diagnosed and resolved a recurring P1 publish-replication failure during peak traffic by deep-diving into Oak indexes and Tar compaction logs; shipped a custom OSGi health-check and dispatcher cache-key fix, dropping origin requests by ~38% and stabilizing publish SLAs at 99.95%.',
+    'Engineered a TypeScript-heavy React micro-frontend consuming headless AEM Content Fragments via GraphQL, replacing a legacy Sightly page; cut Largest Contentful Paint from 4.1s → 1.7s and lifted mobile conversion ~12% in an A/B test.',
+    'Raised unit-test coverage from 47% → 86% by writing 200+ JUnit5/Mockito tests and Jest specs, and wiring SonarQube quality gates into Jenkins — caught 15+ critical defects pre-production over 6 months.',
+    'Owned on-call rotation for the production AEM stack (publish + dispatcher + author), resolving 40+ incidents with average MTTR under 35 minutes.',
+  ],
+  stack: ['Java', 'TypeScript', 'React', 'OSGi', 'AEM as a Cloud Service', 'Jenkins', 'AWS', 'JUnit5', 'SonarQube'],
+};
+---
+
+<section id="experience" class="reveal">
+  <div class="section">
+    <h2 class="section-title">Where I've worked</h2>
+
+    <div class="grid gap-8 md:grid-cols-[220px_1fr]">
+      <!-- Sidebar -->
+      <div>
+        <button
+          class="w-full border-l-2 border-accent bg-accent/5 px-5 py-3 text-left font-mono text-sm text-accent"
+        >
+          {role.company}
+        </button>
+        <p class="mt-3 px-5 font-mono text-xs text-slate-muted">{role.period}</p>
+        <p class="mt-1 px-5 font-mono text-xs text-slate-muted">{role.location}</p>
+      </div>
+
+      <!-- Role detail -->
+      <div>
+        <h3 class="text-xl font-semibold text-slate-accent">
+          {role.title}
+          <span class="text-accent">@ {role.company}</span>
+        </h3>
+
+        <ul class="mt-6 space-y-3">
+          {role.bullets.map((b) => (
+            <li class="flex items-start gap-3 text-slate-primary">
+              <span class="mt-1.5 text-accent">▹</span>
+              <span class="leading-relaxed">{b}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-7 flex flex-wrap gap-2">
+          {role.stack.map((tech) => <span class="pill">{tech}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
